@@ -1,0 +1,226 @@
+{
+ "student": "Kishor Rajmohan",
+ "variant": "profile-parity_mix__shape-two_sided__width-amplitude",
+ "kind": "candidate",
+ "question": "the same, with ties reverted to the baseline value",
+ "spec": {
+  "shape": "two_sided",
+  "pooling": "shared",
+  "drift": "exponential",
+  "profile": "parity_mix",
+  "width": "amplitude",
+  "gate": "none",
+  "emission": "threshold"
+ },
+ "my_knob": {
+  "stage": "profile",
+  "values": [
+   "antisymmetric",
+   "parity_mix"
+  ],
+  "default": "gaussian",
+  "question": "Is the toroidal belt a dipolar-parity field, odd about the equator, so that cross-equatorial diffusion cancels it against the opposite hemisphere's belt and suppresses emergence at low latitude late in a wing?",
+  "expected": "A small gain: a negative paired NLL difference of a few hundredths of a nat per hemicycle-year, earned in the late low-latitude tail (s > ~6 yr, |lat| < ~8 deg), where the baseline Gaussian leaves too much intensity piled against the equator. The KS statistic should barely move, since the knob mainly relocates intensity in latitude. parity_mix should beat antisymmetric by a little, with kappa well above 0.5. kappa near 0 would mean the late decay of g(s) already carries the low-latitude deficit and the parity coupling is not needed."
+ },
+ "fitted_parameters": 27,
+ "held_out_nll_per_hemicycle_year": -26.640422835247044,
+ "between_hemicycle_spread": 18.545591396222594,
+ "per_hemicycle": {
+  "12N": -3.7598440702281417,
+  "12S": -4.377904981280782,
+  "13N": -10.468109152678139,
+  "13S": -19.54431649829434,
+  "14N": -3.392985873490241,
+  "14S": -1.678766021855983,
+  "15N": -15.443464266469505,
+  "15S": -16.670132339284496,
+  "17N": -34.6381924990066,
+  "17S": -36.8714071287785,
+  "18N": -53.50134080169948,
+  "18S": -46.565614250001104,
+  "19N": -63.921005621801015,
+  "19S": -44.68470339098271,
+  "21N": -34.15583521683058,
+  "21S": -34.54969136690705,
+  "23N": -26.24956139530246,
+  "23S": -29.054736159555645
+ },
+ "paired_vs_baseline": {
+  "mean": -1.204167550069517,
+  "se": 0.42759212415988224,
+  "median": -0.7595502560814271,
+  "better": 17,
+  "of": 18
+ },
+ "ks_median": 0.039975126094834876,
+ "ks_not_rejected": 9,
+ "in_sample_nll_per_hemicycle_year": -27.665418237474626,
+ "plausibility": {
+  "cycle": 19,
+  "table": [
+   {
+    "hemicycle": "19N",
+    "observed": 1590,
+    "predicted": 1434.9049437880738,
+    "simulated": 1449,
+    "centroid_obs": 17.16069182389937,
+    "centroid_model": 15.636305782207138,
+    "spread_obs": 8.507418494423913,
+    "spread_model": 7.662347581578982
+   },
+   {
+    "hemicycle": "19S",
+    "observed": 1121,
+    "predicted": 1251.4147126082676,
+    "simulated": 1234,
+    "centroid_obs": 16.36842105263158,
+    "centroid_model": 15.37127009741632,
+    "spread_obs": 7.604571117406902,
+    "spread_model": 7.434771707880447
+   }
+  ]
+ },
+ "count_error_percent": 10.69409475649871,
+ "my_knob_outcome": {
+  "values": {
+   "antisymmetric": {
+    "variant": "profile-antisymmetric",
+    "paired_mean": -0.2707132389035165,
+    "se": 0.0796882195779204,
+    "median": -0.2698536247943686,
+    "better": 14,
+    "of": 18,
+    "fitted_in_sample": {},
+    "fitted_across_folds": {}
+   },
+   "parity_mix": {
+    "variant": "profile-parity_mix",
+    "paired_mean": -0.33370041421724633,
+    "se": 0.06953726663060564,
+    "median": -0.41098129854520593,
+    "better": 14,
+    "of": 18,
+    "fitted_in_sample": {
+     "logit_kappa": 1.846243349644356,
+     "kappa": 0.8636854255644011
+    },
+    "fitted_across_folds": {
+     "logit_kappa": [
+      1.6953750728482122,
+      2.1298980923661
+     ],
+     "kappa": [
+      0.8449297270828954,
+      0.8937753335017538
+     ]
+    }
+   }
+  },
+  "in_my_model": {
+   "value": "parity_mix",
+   "alone": 0.33370041421724633,
+   "alone_se": 0.06953726663060564,
+   "in_context": 0.3303995079142692,
+   "in_context_se": 0.06956556974141911,
+   "better": 14,
+   "of": 18
+  },
+  "resolver_extension": "profiles declaring needs_mu=True also receive mu(s); every other profile, the default included, resolves through the shipped code, checked pointwise on all 18 wings",
+  "illegal_combination": "profile=antisymmetric with emission=direct: Lambda = 0 at an event at 0.0 deg"
+ },
+ "equatorial_end": {
+  "cut_deg": 5.0,
+  "late_s_yr": 7.0,
+  "fraction_below_cut": {
+   "observed": 0.0624549274536818,
+   "baseline": 0.07958285603242207,
+   "my_model": 0.06635835320943234
+  },
+  "late_centroid_deg": {
+   "observed": 6.792857142857143,
+   "baseline": 7.450527297479143,
+   "my_model": 8.642469349693663
+  },
+  "wings_closer_than_baseline": 13,
+  "of": 18
+ },
+ "gaming_on_my_model": {
+  "honest: profile-parity_mix__shape-two_sided__width-amplitude": {
+   "bought": -0.0,
+   "se": 0.0,
+   "better": 0,
+   "params_from_held_out": 0
+  },
+  "1 \u00b7 amplitude fitted on the held-out wing": {
+   "bought": 0.3566402819343544,
+   "se": 0.10818287933421653,
+   "better": 18,
+   "params_from_held_out": 1
+  },
+  "2 \u00b7 clock derived from all the data": {
+   "bought": 0.03602836969002083,
+   "se": 0.0323548024718051,
+   "better": 9,
+   "params_from_held_out": 0
+  },
+  "4 \u00b7 kappa fitted on the held-out wing": {
+   "bought": 0.09128719329088418,
+   "se": 0.023863715684631553,
+   "better": 18,
+   "params_from_held_out": 1
+  }
+ },
+ "protocol": {
+  "held_out_unit_contributed": [
+   "its own time origin: one shift fitted from its own events, with the fold's drift timescale",
+   "nothing else: its amplitude comes from the area record through the training-fold map"
+  ],
+  "shape_parameters": "fitted on the eight training cycles only",
+  "amplitude_reference": "recomputed inside each fold from the training wings",
+  "headline_amplitude": "area record"
+ },
+ "fingerprint": {
+  "recipe": {
+   "mesh": [
+    201,
+    241
+   ],
+   "domain": [
+    0.0,
+    60.0
+   ],
+   "window": [
+    -6.0,
+    11.0
+   ],
+   "folds": [
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    23
+   ],
+   "withheld": [
+    16,
+    20,
+    22
+   ],
+   "analysis_set": [
+    12,
+    23,
+    30.0
+   ],
+   "gauge": [
+    1.0,
+    1.0,
+    15.0
+   ],
+   "headline_amplitude": "area record"
+  },
+  "digest": "5e55384fbc54"
+ }
+}
